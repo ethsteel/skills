@@ -29,3 +29,62 @@ repos:
       - id: check-json
       - id: end-of-file-fixer
       - id: trailing-whitespace
+
+  - repo: local
+    hooks:
+      - id: skill-frontmatter
+        name: Validate SKILL.md frontmatter
+        entry: python3
+        args:
+          - -c
+          - |
+            import os, re, sys
+            errors = []
+            for root, dirs, files in os.walk('plugins'):
+                for f in files:
+                    if f == 'SKILL.md':
+                        path = os.path.join(root, f)
+                        content = open(path).read()
+                        if not content.startswith('---'):
+                            errors.append(f'{path}: missing YAML frontmatter'); continue
+                        match = re.match(r'^---\n(.*?)\n---', content, re.DOTALL)
+                        if not match:
+                            errors.append(f'{path}: malformed frontmatter'); continue
+                        fm = match.group(1)
+                        if 'name:' not in fm: errors.append(f'{path}: missing "name"')
+                        if 'description:' not in fm: errors.append(f'{path}: missing "description"')
+            if errors:
+                for e in errors: print(f'ERROR: {e}', file=sys.stderr)
+                sys.exit(1)
+            print(f'All SKILL.md files have valid frontmatter')
+        language: system
+        pass_filenames: false
+        files: SKILL\.md$
+
+      - id: no-hardcoded-paths
+        name: Check for hardcoded user paths
+        entry: bash
+        args:
+          - -c
+          - |
+            if grep -rPn '(?<![a-zA-Z])(/home/[a-z]|/Users/[A-Z])' plugins/ --include='*.md' --include='*.py' --include='*.json' | grep -v '/path/to'; then
+              echo "ERROR: Found hardcoded user paths"
+              exit 1
+            fi
+        language: system
+        pass_filenames: false
+        files: ^plugins/
+
+      - id: no-personal-emails
+        name: Check for personal emails
+        entry: bash
+        args:
+          - -c
+          - |
+            if grep -r '@ethereum.foundation' . --include='*.json' --include='*.toml' | grep -v 'steel@ethereum.foundation' | grep -v '.git'; then
+              echo "ERROR: Found personal emails (should use steel@ethereum.foundation)"
+              exit 1
+            fi
+        language: system
+        pass_filenames: false
+        files: \.(json|toml)$

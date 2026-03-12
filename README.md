@@ -27,6 +27,12 @@ cd /path/to/parent  # e.g., if repo is at ~/projects/skills, be in ~/projects
 /plugins marketplace add ./skills
 ```
 
+Optionally, install the pre-commit hooks to run the same checks as CI (`lint.yml`) locally before each commit:
+
+```bash
+uvx pre-commit install
+```
+
 ## Available Plugins
 
 | Plugin | Description | Audience |

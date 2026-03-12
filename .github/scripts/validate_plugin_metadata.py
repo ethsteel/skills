@@ -131,8 +131,7 @@ def validate_plugin_json(
     email = author.get("email", "")
     if email and email != REQUIRED_EMAIL:
         errors.append(
-            f".claude-plugin/plugin.json author email '{email}' "
-            f"must be '{REQUIRED_EMAIL}'"
+            f".claude-plugin/plugin.json author email '{email}' must be '{REQUIRED_EMAIL}'"
         )
 
     return errors
