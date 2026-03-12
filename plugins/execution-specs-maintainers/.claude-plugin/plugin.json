@@ -1,0 +1,9 @@
+{
+  "name": "execution-specs-maintainers",
+  "version": "0.1.0",
+  "description": "Maintainer skills for ethereum/execution-specs: GitHub Actions workflow editing and config auditing. Use for CI management and periodic health checks.",
+  "author": {
+    "name": "STEEL Team / Ethereum Foundation",
+    "email": "steel@ethereum.foundation"
+  }
+}

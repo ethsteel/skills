@@ -1,0 +1,6 @@
+# Default owner for everything
+* @ethsteel
+
+# Plugin-specific owners (alphabetical)
+/plugins/execution-specs/ @ethsteel
+/plugins/execution-specs-maintainers/ @ethsteel

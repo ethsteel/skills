@@ -1,0 +1,9 @@
+{
+  "name": "execution-specs",
+  "version": "0.1.0",
+  "description": "Skills for working in ethereum/execution-specs: spec implementation, test writing, linting, and grammar checking. Use when developing Ethereum Execution Layer specs and tests.",
+  "author": {
+    "name": "STEEL Team / Ethereum Foundation",
+    "email": "steel@ethereum.foundation"
+  }
+}

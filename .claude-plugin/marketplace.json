@@ -1,0 +1,33 @@
+{
+  "name": "ethsteel",
+  "owner": {
+    "name": "STEEL Team / Ethereum Foundation",
+    "email": "steel@ethereum.foundation"
+  },
+  "metadata": {
+    "version": "0.1.0",
+    "description": "Claude Code plugins from the STEEL Team for Ethereum Execution Layer development, testing, and specification work"
+  },
+  "plugins": [
+    {
+      "name": "execution-specs",
+      "version": "0.1.0",
+      "description": "Skills for working in ethereum/execution-specs: spec implementation, test writing, linting, and grammar checking. Use when developing Ethereum Execution Layer specs and tests.",
+      "author": {
+        "name": "STEEL Team / Ethereum Foundation",
+        "email": "steel@ethereum.foundation"
+      },
+      "source": "./plugins/execution-specs"
+    },
+    {
+      "name": "execution-specs-maintainers",
+      "version": "0.1.0",
+      "description": "Maintainer skills for ethereum/execution-specs: GitHub Actions workflow editing and config auditing. Use for CI management and periodic health checks.",
+      "author": {
+        "name": "STEEL Team / Ethereum Foundation",
+        "email": "steel@ethereum.foundation"
+      },
+      "source": "./plugins/execution-specs-maintainers"
+    }
+  ]
+}
